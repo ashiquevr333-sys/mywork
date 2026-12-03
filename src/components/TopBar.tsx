@@ -43,7 +43,7 @@ export function TopBar({
   const [linkCopied, setLinkCopied] = useState(false);
 
   const handleShareApp = async () => {
-    const shareUrl = window.location.origin;
+    const shareUrl = new URL('./', window.location.href).href;
     if (navigator.share) {
       try {
         await navigator.share({

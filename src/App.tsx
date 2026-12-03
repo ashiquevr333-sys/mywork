@@ -19,6 +19,7 @@ import type {
   SavedLetterRecord,
 } from './types/letter';
 import { downloadLetterPdf, downloadLetterPng } from './utils/exportDocument';
+import { normalizeAppAssetUrl } from './utils/assetUrl';
 import { resolveFontName } from './utils/googleFonts';
 import { isEditableElement, resolveGlobalShortcut } from './utils/keyboardShortcuts';
 import { DEFAULT_LETTER_COLORS } from './utils/letterLayout';
@@ -97,7 +98,13 @@ function normalizeDocument(parsed: Partial<LetterDocument>): LetterDocument {
         : {}),
     },
     margins: { ...fallback.margins, ...(parsed.margins ?? {}) },
-    letterhead: { ...fallback.letterhead, ...(parsed.letterhead ?? {}) },
+    letterhead: {
+      ...fallback.letterhead,
+      ...(parsed.letterhead ?? {}),
+      imageUrl: normalizeAppAssetUrl(
+        parsed.letterhead?.imageUrl ?? fallback.letterhead.imageUrl
+      ),
+    },
     signature: {
       ...fallback.signature,
       ...(parsed.signature ?? {}),

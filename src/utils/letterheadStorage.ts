@@ -1,4 +1,5 @@
 import type { LetterheadProfile, SavedLetterRecord } from '../types/letter';
+import { normalizeAppAssetUrl } from './assetUrl';
 import { createDefaultLetterheadProfiles } from './letterheadProfiles';
 
 const DB_NAME = 'zeeque-letter-studio-db';
@@ -48,11 +49,21 @@ async function idbSet<T>(key: string, value: T): Promise<void> {
   });
 }
 
+function normalizeProfiles(profiles: LetterheadProfile[]): LetterheadProfile[] {
+  return profiles.map((p) => ({
+    ...p,
+    letterhead: {
+      ...p.letterhead,
+      imageUrl: normalizeAppAssetUrl(p.letterhead.imageUrl),
+    },
+  }));
+}
+
 export async function loadLetterheadProfilesFromStorage(): Promise<LetterheadProfile[]> {
   try {
     const fromIdb = await idbGet<LetterheadProfile[]>(PROFILES_KEY);
     if (Array.isArray(fromIdb) && fromIdb.length > 0) {
-      return fromIdb;
+      return normalizeProfiles(fromIdb);
     }
   } catch {
     // Fallback to localStorage
@@ -63,7 +74,7 @@ export async function loadLetterheadProfilesFromStorage(): Promise<LetterheadPro
     if (raw) {
       const parsed = JSON.parse(raw) as LetterheadProfile[];
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return normalizeProfiles(parsed);
       }
     }
   } catch {

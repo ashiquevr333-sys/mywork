@@ -1,7 +1,7 @@
 import type { LetterDocument, LetterTemplate } from '../types/letter';
 import { getTodayIsoDate } from '../utils/letterLayout';
 
-export const OFFICIAL_LETTERHEAD_URL = '/assets/zeeque-letterhead.png';
+export const OFFICIAL_LETTERHEAD_URL = './assets/zeeque-letterhead.png';
 
 export const LETTER_TEMPLATES: LetterTemplate[] = [
   {
